@@ -1,0 +1,809 @@
+/* Zera margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive; 
+    background-color: #5C94FC; 
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px 0;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 450px; 
+    padding: 15px;
+}
+
+header h1 {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0px #000000; 
+}
+
+header p {
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.card {
+    background-color: #C6C6C6; 
+    padding: 25px 18px;
+    border: 4px solid #555555; 
+}
+
+.card h2 {
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+    color: #222;
+    line-height: 1.4;
+}
+
+/* --- BOTÕES ESTILO BLOCO --- */
+.btn-bloco {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: white;
+    cursor: pointer;
+    border: 4px solid #000;
+    transition: transform 0.1s; 
+}
+
+.btn-bloco:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.btn-bloco:disabled {
+    cursor: not-allowed;
+}
+
+.grama {
+    background-color: #4CAF50;
+    box-shadow: inset 4px 4px 0px 0px #81C784, inset -4px -4px 0px 0px #2E7D32;
+}
+
+.pedra {
+    background-color: #9E9E9E;
+    box-shadow: inset 4px 4px 0px 0px #E0E0E0, inset -4px -4px 0px 0px #616161;
+}
+
+.terra {
+    background-color: #8B4513;
+    box-shadow: inset 4px 4px 0px 0px #A0522D, inset -4px -4px 0px 0px #5C4033;
+}
+
+.btn-link {
+    background-color: transparent;
+    border: none;
+    color: #222;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.65rem;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.btn-link:hover {
+    color: #000;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ==========================================
+   ESTILOS DO HUB (5 MISSÕES)
+========================================== */
+
+.painel-status {
+    background-color: #333;
+    border: 4px solid #000;
+    padding: 14px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.painel-status h2 {
+    color: #FFF;
+    font-size: 0.65rem;
+    margin: 0;
+}
+
+.saldo-box {
+    background-color: #FFD700;
+    border: 4px solid #B8860B;
+    padding: 8px 10px;
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: bold;
+}
+
+.topo-mapa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.topo-mapa h2 {
+    margin-bottom: 0;
+}
+
+.badge-progresso {
+    background-color: #2C3E50;
+    color: #FFF;
+    padding: 6px 8px;
+    font-size: 0.6rem;
+    border: 2px solid #000;
+}
+
+.banner-info {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 3px solid #000;
+    font-size: 0.62rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.banner-sucesso {
+    background-color: #C8E6C9;
+    color: #1B5E20;
+}
+
+.banner-alerta {
+    background-color: #FFCDD2;
+    color: #B71C1C;
+}
+
+.tag-tema {
+    display: inline-block;
+    background-color: #333;
+    color: #FFD700;
+    padding: 5px 8px;
+    font-size: 0.52rem;
+    margin-bottom: 10px;
+}
+
+.missao-item {
+    background-color: #E0E0E0;
+    border: 4px solid #757575;
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.missao-item h3 {
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+    color: #000;
+    line-height: 1.4;
+}
+
+.missao-item p {
+    font-size: 0.6rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.bloqueada {
+    opacity: 0.6;
+    background-color: #BDBDBD;
+}
+
+/* ==========================================
+   ESTILOS DA MISSÃO E MODAL
+========================================== */
+
+.texto-narrativa {
+    background-color: #EAEAEA;
+    border: 3px solid #888;
+    padding: 14px;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    color: #111;
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.resumo-saldo {
+    background-color: #FFD700;
+    border: 3px solid #B8860B;
+    padding: 12px;
+    font-size: 0.68rem;
+    margin-bottom: 18px;
+    color: #000;
+}
+
+.modal-fundo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal-caixa {
+    max-width: 390px;
+    width: 100%;
+    border: 4px solid #000;
+}
+
+/* ==========================================
+   ESTILOS DO PAINEL DO PROFESSOR (MATRIZ)
+========================================== */
+
+.badge-turma {
+    background-color: #4CAF50;
+    color: #FFF;
+    padding: 6px 8px;
+    font-size: 0.55rem;
+    border: 2px solid #000;
+}
+
+.filtro-box {
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 0.62rem;
+}
+
+.filtro-box select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.58rem;
+    border: 3px solid #000;
+    background-color: #FFF;
+}
+
+.alerta-excecao {
+    background-color: #FFCDD2;
+    border: 4px solid #C62828;
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.alerta-excecao h3 {
+    color: #B71C1C;
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+}
+
+.alerta-excecao p {
+    color: #222;
+    font-size: 0.58rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.dica-pedagogica {
+    background-color: #FFF8E1;
+    border: 2px solid #F57F17;
+    padding: 8px;
+    font-size: 0.54rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.resumo-turma {
+    background-color: #E0E0E0;
+    border: 3px solid #888;
+    padding: 10px;
+    margin-bottom: 14px;
+    font-size: 0.58rem;
+    line-height: 1.5;
+}
+
+.lista-alunos {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.aluno-card {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 3px solid #000;
+}
+
+.aluno-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.58rem;
+    margin-bottom: 8px;
+}
+
+.matriz-missoes {
+    display: flex;
+    gap: 6px;
+}
+
+.mini-badge {
+    flex: 1;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 0.52rem;
+    border: 2px solid #000;
+    color: #FFF;
+}
+
+.badge-acertou {
+    background-color: #2E7D32;
+}
+
+.badge-errou {
+    background-color: #C62828;
+}
+
+.badge-pendente {
+    background-color: #757575;
+}
+
+.status-alerta {
+    background-color: #FFEBEE;
+    border-color: #C62828;
+    color: #B71C1C;
+}
+
+.status-ok {
+    background-color: #E8F5E9;
+    border-color: #2E7D32;
+    color: #1B5E20;
+}
+/* ==========================================
+   SÍMBOLO MODULAR DO INSTITUTO FEDERAL (CSS) Bloco feito 100% por IA, podemos retiar ou manter. 
+========================================== */
+
+.selo-if {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFFFFF;
+    border: 4px solid #000;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+}
+
+.selo-if span {
+    font-size: 0.45rem;
+    color: #111;
+    margin-top: 6px;
+}
+
+.if-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 14px);
+    grid-template-rows: repeat(4, 14px);
+    gap: 3px;
+}
+
+.if-grid.mini {
+    grid-template-columns: repeat(3, 8px);
+    grid-template-rows: repeat(4, 8px);
+    gap: 2px;
+}
+
+/* Versão compacta em branco para estampar a camiseta preta da farda */
+.if-grid.farda-if {
+    grid-template-columns: repeat(3, 4px);
+    grid-template-rows: repeat(4, 4px);
+    gap: 2px;
+}
+
+.if-circulo {
+    background-color: #D32F2F;
+    border-radius: 50%;
+    display: block;
+}
+
+.if-bloco {
+    background-color: #2E7D32;
+    display: block;
+}
+
+.if-circulo.branco,
+.if-bloco.branco {
+    background-color: #FFFFFF;
+}
+
+.if-vazio {
+    background-color: transparent;
+    display: block;
+}
+
+/* ==========================================
+   ESTILOS DA CUTSCENE, VILA E AVATAR COM FARDA
+========================================== */
+
+.btn-pular {
+    background-color: #FFD700;
+    border: 3px solid #000;
+    padding: 6px 10px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.55rem;
+    cursor: pointer;
+    color: #000;
+}
+
+.palco-cutscene {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border: 4px solid #000;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: background-color 0.5s;
+}
+
+.cenario-dia {
+    background-color: #6EC6FF;
+}
+
+.cenario-entardecer {
+    background-color: #FF8A65;
+}
+
+.sol-bloco {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 28px;
+    height: 28px;
+    background-color: #FFEB3B;
+    border: 3px solid #FBC02D;
+}
+
+.nuvem-bloco {
+    position: absolute;
+    background-color: #FFFFFF;
+    height: 14px;
+    opacity: 0.9;
+}
+
+.nuvem-1 {
+    top: 22px;
+    left: 20px;
+    width: 55px;
+}
+
+.nuvem-2 {
+    top: 44px;
+    left: 95px;
+    width: 40px;
+}
+
+.chao-grama {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background-color: #4CAF50;
+    border-top: 3px solid #2E7D32;
+}
+
+.chao-terra {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    background-color: #795548;
+}
+
+.cena-elemento {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cenário da Cena 1: Cidade em Blocos */
+.cidade-vila {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.casa-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.telhado-bloco {
+    width: 72px;
+    height: 16px;
+    background-color: #8D6E63;
+    border: 3px solid #3E2723;
+}
+
+.casa-grande .telhado-bloco {
+    width: 96px;
+    height: 20px;
+    background-color: #B71C1C;
+    border-color: #4A0000;
+}
+
+.parede-madeira {
+    position: relative;
+    width: 64px;
+    height: 52px;
+    background-color: #D7CCC8;
+    border: 3px solid #3E2723;
+    border-top: none;
+}
+
+.parede-pedra {
+    position: relative;
+    width: 88px;
+    height: 68px;
+    background-color: #B0BEC5;
+    border: 3px solid #263238;
+    border-top: none;
+}
+
+.janela-bloco {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    background-color: #81D4FA;
+    border: 2px solid #263238;
+}
+
+.casa-grande .janela-bloco:nth-child(2) {
+    left: auto;
+    right: 10px;
+}
+
+.porta-bloco {
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    width: 16px;
+    height: 26px;
+    background-color: #5D4037;
+    border: 2px solid #263238;
+    border-bottom: none;
+}
+
+.casa-grande .porta-bloco {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.arvore-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.copa-arvore {
+    width: 42px;
+    height: 36px;
+    background-color: #2E7D32;
+    border: 3px solid #1B5E20;
+}
+
+.tronco-arvore {
+    width: 14px;
+    height: 24px;
+    background-color: #5D4037;
+    border: 3px solid #3E2723;
+    border-top: none;
+}
+
+/* Avatar Aluno com Farda Preta do Instituto Federal */
+.avatar-bloco {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: flutuarAvatar 1.6s infinite ease-in-out;
+}
+
+@keyframes flutuarAvatar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.avatar-cabelo {
+    width: 36px;
+    height: 8px;
+    background-color: #212121;
+    border: 2px solid #000;
+    border-bottom: none;
+}
+
+.avatar-cabeca {
+    position: relative;
+    width: 36px;
+    height: 28px;
+    background-color: #F5CBA7;
+    border: 2px solid #000;
+}
+
+.olho {
+    position: absolute;
+    top: 9px;
+    width: 5px;
+    height: 5px;
+    background-color: #111;
+}
+
+.olho.esq { left: 7px; }
+.olho.dir { right: 7px; }
+
+.boca {
+    position: absolute;
+    bottom: 5px;
+    left: 12px;
+    width: 10px;
+    height: 3px;
+    background-color: #7E5109;
+}
+
+/* Conjunto da Farda Preta (Camiseta + Mangas + Símbolo IF Branco) */
+.avatar-tronco-area {
+    display: flex;
+    align-items: flex-start;
+}
+
+.manga-farda {
+    position: relative;
+    width: 10px;
+    height: 22px;
+    background-color: #181818;
+    border: 2px solid #000;
+    border-top: none;
+}
+
+.camisa-farda {
+    width: 42px;
+    height: 40px;
+    background-color: #181818;
+    border: 2px solid #000;
+    border-top: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.moeda-mao {
+    position: absolute;
+    right: -13px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    background-color: #FFD700;
+    border: 2px solid #000;
+    font-size: 0.45rem;
+    line-height: 10px;
+    color: #000;
+}
+
+.avatar-pernas {
+    display: flex;
+    gap: 4px;
+}
+
+.perna {
+    width: 16px;
+    height: 24px;
+    background-color: #1A237E;
+    border: 2px solid #000;
+    border-top: none;
+}
+
+.moedas-flutuantes {
+    background-color: #FFD700;
+    border: 3px solid #000;
+    padding: 5px 8px;
+    font-size: 0.55rem;
+    margin-bottom: 8px;
+    color: #000;
+}
+
+/* Placas da Cena 3 */
+#objeto-escolhas {
+    flex-direction: row;
+    gap: 14px;
+    width: 90%;
+    justify-content: center;
+}
+
+.placa-escolha {
+    padding: 12px 8px;
+    border: 4px solid #000;
+    font-size: 0.52rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 130px;
+}
+
+.placa-risco {
+    background-color: #FFCDD2;
+    color: #B71C1C;
+}
+
+.placa-meta {
+    background-color: #C8E6C9;
+    color: #1B5E20;
+}
+
+/* Diálogo e Controles */
+.caixa-dialogo {
+    background-color: #EAEAEA;
+    border: 3px solid #888;
+    padding: 12px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.topo-dialogo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+}
+
+.topo-dialogo strong {
+    font-size: 0.65rem;
+    color: #111;
+}
+
+.btn-audio {
+    background-color: #2C3E50;
+    color: #FFF;
+    border: 2px solid #000;
+    padding: 5px 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    cursor: pointer;
+}
+
+.caixa-dialogo p {
+    font-size: 0.64rem;
+    line-height: 1.7;
+    color: #222;
+}
+
+.controles-cutscene {
+    display: flex;
+    gap: 10px;
+}
+
+.controles-cutscene .btn-bloco {
+    margin-bottom: 0;
+}

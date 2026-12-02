@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Kids - Missão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="carregarMissao()">
+    <main class="container">
+        <header class="painel-status">
+            <h2 id="missao-indicador">Missão 1/5</h2>
+            <div class="saldo-box">
+                <span>Moedas:</span>
+                <span id="missao-saldo" class="valor-moeda">50</span>
+            </div>
+        </header>
+
+        <!-- Etapa 1: Apresentação do problema financeiro -->
+        <section id="tela-dilema" class="card">
+            <span id="missao-tema" class="tag-tema">Conceito</span>
+            <h2 id="missao-titulo">Carregando...</h2>
+            <p id="missao-texto" class="texto-narrativa">Aguarde...</p>
+
+            <button id="btn-opcao-a" class="btn-bloco grama" onclick="abrirConfirmacao('A')">Opção A</button>
+            <button id="btn-opcao-b" class="btn-bloco terra" onclick="abrirConfirmacao('B')">Opção B</button>
+        </section>
+
+        <!-- Etapa 2: Resultado educativo após confirmar a decisão -->
+        <section id="tela-feedback" class="card oculto">
+            <h2 id="feedback-titulo">Resultado</h2>
+            <p id="feedback-texto" class="texto-narrativa"></p>
+            <div class="resumo-saldo">
+                Saldo atual: <span id="feedback-saldo">0</span> moedas
+            </div>
+            <button id="btn-proxima-missao" class="btn-bloco grama" onclick="avancarProximaMissao()">Próxima Missão ➡</button>
+            <button class="btn-bloco pedra" onclick="voltarParaMapa()">Voltar ao Mapa</button>
+        </section>
+
+        <button class="btn-link" onclick="voltarParaMapa()">⬅ Voltar ao Mapa</button>
+    </main>
+
+    <!-- Modal de Atrito Positivo (reflexão antes de gastar) -->
+    <div id="modal-confirmacao" class="modal-fundo oculto">
+        <div class="card modal-caixa">
+            <h2>Tem certeza?</h2>
+            <p id="texto-confirmacao" class="texto-narrativa"></p>
+            <button class="btn-bloco grama" onclick="confirmarEscolha()">Sim, confirmar</button>
+            <button class="btn-bloco pedra" onclick="fecharConfirmacao()">Pensar melhor</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

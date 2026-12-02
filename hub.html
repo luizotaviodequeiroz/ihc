@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Kids - Mapa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="carregarHub()">
+    <main class="container">
+        <header class="painel-status">
+            <h2 id="hub-idade">Faixa: --</h2>
+            <div class="saldo-box">
+                <span>Moedas:</span>
+                <span id="hub-saldo" class="valor-moeda">50</span>
+            </div>
+        </header>
+
+        <section class="card mapa-missoes">
+            <div class="topo-mapa">
+                <h2>Jornada (5 Fases)</h2>
+                <span id="hub-progresso" class="badge-progresso">0/5</span>
+            </div>
+
+            <div id="banner-jornada" class="banner-info oculto"></div>
+            
+            <div id="lista-missoes"></div>
+
+            <button class="btn-bloco terra" onclick="reverCutscene()">🎬 Ver História Inicial</button>
+            <button class="btn-bloco pedra" onclick="reiniciarJornada()">Reiniciar Jornada</button>
+        </section>
+        
+        <button class="btn-link" onclick="sair()">⬅ Sair do Jogo</button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
