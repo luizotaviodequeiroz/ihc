@@ -10,30 +10,28 @@
 <body onload="carregarHub()">
     <main class="container">
         <header class="painel-status">
-            <h2 id="hub-idade">Idade: --</h2>
+            <h2 id="hub-idade">Faixa: --</h2>
             <div class="saldo-box">
                 <span>Moedas:</span>
-                <span id="hub-saldo" class="valor-moeda">0</span>
+                <span id="hub-saldo" class="valor-moeda">50</span>
             </div>
         </header>
 
         <section class="card mapa-missoes">
-            <h2>Suas Missões</h2>
-            
-            <div id="card-missao-1" class="missao-item ativa">
-                <h3 id="titulo-missao-1">Carregando...</h3>
-                <p id="desc-missao-1">Aguarde...</p>
-                <button id="btn-missao-1" class="btn-bloco grama" onclick="irParaMissao(1)">Jogar Missão 1</button>
+            <div class="topo-mapa">
+                <h2>Jornada (5 Fases)</h2>
+                <span id="hub-progresso" class="badge-progresso">0/5</span>
             </div>
 
-            <div id="card-missao-2" class="missao-item bloqueada">
-                <h3 id="titulo-missao-2">Missão 2: Em Breve</h3>
-                <p id="desc-missao-2">Complete a Missão 1 para liberar.</p>
-                <button id="btn-missao-2" class="btn-bloco pedra" onclick="irParaMissao(2)" disabled>Bloqueado</button>
-            </div>
+            <div id="banner-jornada" class="banner-info oculto"></div>
+            
+            <div id="lista-missoes"></div>
+
+            <button class="btn-bloco terra" onclick="reverCutscene()">🎬 Ver História Inicial</button>
+            <button class="btn-bloco pedra" onclick="reiniciarJornada()">Reiniciar Jornada</button>
         </section>
         
-        <button class="btn-link" onclick="sair()">Sair do Jogo</button>
+        <button class="btn-link" onclick="sair()">⬅ Sair do Jogo</button>
     </main>
     <script src="script.js"></script>
 </body>

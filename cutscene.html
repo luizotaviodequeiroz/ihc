@@ -1,0 +1,135 @@
+<!-- Código 100% feito por IA, podemos manter ou tirar  -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Kids - Introdução</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="carregarCutscene()">
+    <main class="container">
+        <!-- Barra superior com indicador de cena e botão de pular (Controle do Usuário) -->
+        <header class="painel-status">
+            <h2 id="cena-indicador">Cena 1/4</h2>
+            <button class="btn-pular" onclick="pularCutscene()">Pular ⏭</button>
+        </header>
+
+        <section class="card">
+            <!-- Palco visual construído em blocos CSS -->
+            <div id="palco-cutscene" class="palco-cutscene cenario-dia">
+                <div class="sol-bloco"></div>
+                <div class="nuvem-bloco nuvem-1"></div>
+                <div class="nuvem-bloco nuvem-2"></div>
+
+                <!-- Cena 1: Paisagem pura da cidade em blocos (sem elementos institucionais no cenário) -->
+                <div id="objeto-vila" class="cena-elemento">
+                    <div class="cidade-vila">
+                        <!-- Casa 1 -->
+                        <div class="casa-bloco">
+                            <div class="telhado-bloco"></div>
+                            <div class="parede-madeira">
+                                <span class="janela-bloco"></span>
+                                <span class="porta-bloco"></span>
+                            </div>
+                        </div>
+
+                        <!-- Árvore em blocos -->
+                        <div class="arvore-bloco">
+                            <div class="copa-arvore"></div>
+                            <div class="tronco-arvore"></div>
+                        </div>
+
+                        <!-- Casa 2 (Maior) -->
+                        <div class="casa-bloco casa-grande">
+                            <div class="telhado-bloco"></div>
+                            <div class="parede-pedra">
+                                <span class="janela-bloco"></span>
+                                <span class="janela-bloco"></span>
+                                <span class="porta-bloco"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenas 2 e 4: Personagem Aluno com a Farda Preta do Instituto Federal -->
+                <div id="objeto-personagem" class="cena-elemento oculto">
+                    <div id="badge-50-moedas" class="moedas-flutuantes">50 MOEDAS</div>
+                    <div class="avatar-bloco">
+                        <div class="avatar-cabelo"></div>
+                        <div class="avatar-cabeca">
+                            <span class="olho esq"></span>
+                            <span class="olho dir"></span>
+                            <span class="boca"></span>
+                        </div>
+
+                        <!-- Tronco com a camiseta preta da farda do IF e símbolo modular branco -->
+                        <div class="avatar-tronco-area">
+                            <div class="manga-farda"></div>
+                            <div class="camisa-farda">
+                                <div class="if-grid farda-if">
+                                    <span class="if-circulo branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-vazio"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-bloco branco"></span>
+                                    <span class="if-vazio"></span>
+                                </div>
+                            </div>
+                            <div class="manga-farda">
+                                <span class="moeda-mao">$</span>
+                            </div>
+                        </div>
+
+                        <div class="avatar-pernas">
+                            <span class="perna"></span>
+                            <span class="perna"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cena 3: Encruzilhada de Escolhas -->
+                <div id="objeto-escolhas" class="cena-elemento oculto">
+                    <div class="placa-escolha placa-risco">
+                        <span>IMPULSO</span>
+                        <small>- MOEDAS</small>
+                    </div>
+                    <div class="placa-escolha placa-meta">
+                        <span>RESERVA</span>
+                        <small>+ FUTURO</small>
+                    </div>
+                </div>
+
+                <!-- Chão de grama e terra -->
+                <div class="chao-grama"></div>
+                <div class="chao-terra"></div>
+            </div>
+
+            <!-- Caixa de diálogo + narração em áudio -->
+            <div class="caixa-dialogo">
+                <div class="topo-dialogo">
+                    <strong id="cena-titulo">1. A Vila do Saber</strong>
+                    <button class="btn-audio" onclick="narrarCena()" title="Ouvir história">🔊 Ouvir</button>
+                </div>
+                <p id="cena-texto">Bem-vindo à Vila do Saber! Aqui, cada casa, ferramenta e conquista foi construída com muito planejamento.</p>
+            </div>
+
+            <!-- Controles de navegação -->
+            <div class="controles-cutscene">
+                <button id="btn-cena-ant" class="btn-bloco pedra" onclick="mudarCena(-1)" disabled>⬅ Anterior</button>
+                <button id="btn-cena-prox" class="btn-bloco grama" onclick="mudarCena(1)">Próximo ➡</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
